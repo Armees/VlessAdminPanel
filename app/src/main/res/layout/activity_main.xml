@@ -1,29 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:padding="12dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <LinearLayout android:orientation="vertical"
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView android:text="Connected to:" android:textStyle="bold" android:layout_height="wrap_content" android:layout_width="wrap_content"/>
-        <TextView android:id="@+id/tv_connected" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:text="Connected to:"
+            android:textStyle="bold"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"/>
+        <TextView
+            android:id="@+id/tv_connected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
-        <TextView android:text="Config (editable):" android:layout_marginTop="12dp" android:layout_height="wrap_content" android:layout_width="wrap_content"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Config (editable):"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/et_config"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="top"
-            android:inputType="textMultiLine"
-            android:scrollbars="vertical"/>
+            android:layout_margin="12dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+
+            <EditText
+                android:id="@+id/et_config"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:gravity="top|start"
+                android:scrollbars="vertical"
+                android:inputType="textMultiLine"
+                android:padding="12dp"/>
+        </com.google.android.material.card.MaterialCardView>
 
         <Button
             android:id="@+id/btn_save"
-            android:text="Save config (upload and restart xray)"
+            android:text="Save config"
             android:layout_marginTop="8dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
@@ -42,31 +67,87 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
-        <TextView android:text="Output:" android:layout_marginTop="12dp" android:layout_height="wrap_content"  android:layout_width="wrap_content"/>
-        <TextView android:id="@+id/tv_output" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView
+            android:text="Run arbitrary command:"
+            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
 
-        <TextView android:text="Generate VLESS links:" android:layout_marginTop="12dp" android:layout_height="wrap_content"
-            android:layout_width="wrap_content" />
-        <Button android:id="@+id/btn_gen_links" android:text="Generate links from config" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <TextView android:id="@+id/tv_links" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <TextView android:text="Run arbitrary command:" android:layout_marginTop="12dp" android:layout_height="wrap_content"
-            android:layout_width="wrap_content" />
-        <EditText android:id="@+id/et_cmd" android:hint="command (e.g. tail -n 100 /var/log/xray/error.log)" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-        <Button android:id="@+id/btn_run" android:text="Run command" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
-
-        <Button android:id="@+id/btn_disconnect" android:text="Disconnect" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <ScrollView
+        <EditText
+            android:id="@+id/et_cmd"
+            android:hint="command (e.g. tail -n 100 /var/log/xray/error.log)"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"/>
 
-            <LinearLayout
+        <Button
+            android:id="@+id/btn_run"
+            android:text="Run command"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+
+
+        <TextView
+            android:text="Output:"
+            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+            <TextView
+                android:id="@+id/tv_output"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
-        </ScrollView>
+                android:padding="12dp"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:text="Generate VLESS links:"
+            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
+            android:layout_width="wrap_content"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            app:cardBackgroundColor="?attr/colorSurface"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp">
+            <TextView
+                android:id="@+id/tv_links"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/btn_gen_links"
+            android:text="Generate links"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btn_disconnect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#F44336"
+            android:text="Disconnect" />
+
 
     </LinearLayout>
 </ScrollView>
