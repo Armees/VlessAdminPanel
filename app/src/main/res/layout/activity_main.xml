@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView android:text="Connected to:" android:textStyle="bold" android:layout_height="wrap_content" android:layout_width="wrap_content"/>
+        <TextView android:id="@+id/tv_connected" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Config (editable):" android:layout_marginTop="12dp" android:layout_height="wrap_content" android:layout_width="wrap_content"/>
+
+        <EditText
+            android:id="@+id/et_config"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:scrollbars="vertical"/>
+
+        <Button
+            android:id="@+id/btn_save"
+            android:text="Save config (upload and restart xray)"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btn_restart"
+            android:text="Restart xray"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btn_status"
+            android:text="Show xray status"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView android:text="Output:" android:layout_marginTop="12dp" android:layout_height="wrap_content"  android:layout_width="wrap_content"/>
+        <TextView android:id="@+id/tv_output" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Generate VLESS links:" android:layout_marginTop="12dp" android:layout_height="wrap_content"
+            android:layout_width="wrap_content" />
+        <Button android:id="@+id/btn_gen_links" android:text="Generate links from config" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/tv_links" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Run arbitrary command:" android:layout_marginTop="12dp" android:layout_height="wrap_content"
+            android:layout_width="wrap_content" />
+        <EditText android:id="@+id/et_cmd" android:hint="command (e.g. tail -n 100 /var/log/xray/error.log)" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btn_run" android:text="Run command" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+
+        <Button android:id="@+id/btn_disconnect" android:text="Disconnect" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+    </LinearLayout>
+</ScrollView>
